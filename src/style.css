@@ -1,0 +1,296 @@
+@font-face {
+  font-family: Rubik;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: Rubik;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(hebrew.woff2) format("woff2");
+  unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;
+}
+
+:root {
+  --ink: #211e28;
+  --muted: #5e5965;
+  --gold: #ffcf49;
+  --line: 2px solid var(--ink);
+  --rim: 1.7px solid var(--ink);
+  --gutter: clamp(18px, 5.2vw, 56px);
+  font: 16px/1.45 Rubik, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body,h1,h2,p,fieldset,legend,ol,button { margin: 0; padding: 0 }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+}
+a,button,input { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
+button,input,fieldset { background: none; border: 0; min-width: 0 }
+a,button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+  touch-action: manipulation;
+  transition: transform .14s, background-color .14s, box-shadow .14s;
+}
+button:active,a:active { transform: translateY(2px) }
+:focus-visible,input:focus-visible + span { outline: 3px solid #4c41d9; outline-offset: 4px }
+img,.glyph { display: block; flex-shrink: 0 }
+h1,h2 { font-weight: 780; letter-spacing: -.04em; line-height: 1.1 }
+h1 { font-size: clamp(40px, 4.3vw, 56px) }
+h2 { font-size: 26px }
+[hidden],:root:not(.standalone) .installed,.standalone .browser,.standalone .hub .fallback { display: none }
+.hub > :is(header,main,section) { max-width: 1000px; margin-inline: auto }
+.mast,.mini-head { display: flex; align-items: center; gap: 15px; min-height: 96px }
+.mast { border-bottom: 1.5px solid #211e2833 }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 27px; letter-spacing: -.055em }
+.brand img,.item img,.tile { border: var(--line); border-radius: 24% }
+.brand img { transform: rotate(-7deg); box-shadow: 1px 2px var(--ink); width: 44px; height: 44px }
+#help,#shuffle,.mode {
+  border: var(--rim);
+  border-radius: 100px;
+  padding: 0 17px;
+  background: white;
+  font-size: 16px;
+}
+#help { margin-inline-start: auto }
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(44px, 6.2vw, 84px);
+  row-gap: 30px;
+  margin-block: clamp(35px, 6vh, 72px);
+  align-items: start;
+}
+.intro h1 span { position: relative; display: inline-block }
+.intro svg { position: absolute; bottom: -.09em; width: 108%; left: -4%; z-index: -1; transform: rotate(-2deg) }
+.intro p { margin-top: 13px; font-size: clamp(17px, 1.52vw, 20px); color: var(--muted) }
+.stage {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: stretch;
+  background: radial-gradient(#82601333 1px, transparent 1.35px) center/18px 18px, #ffedae;
+  border-radius: 32px;
+  border: var(--line);
+  box-shadow: -4px 5px var(--ink);
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.doodles {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.sample { display: grid; justify-items: center; gap: 21px; width: 100%; padding-top: 22px; position: relative }
+.tile { display: block; width: 42%; height: auto; aspect-ratio: 1; border-width: 3px; box-shadow: -4px 6px var(--ink) }
+.tile img { width: 100%; height: 100% }
+#caption { font-size: 23px; font-weight: 650; letter-spacing: -.02em }
+#shuffle { position: absolute; left: 18px; top: 18px; box-shadow: -1px 2px var(--ink); gap: 7px; padding: 0 14px }
+#shuffle .glyph { width: 21px }
+.controls { display: grid; gap: 25px }
+legend { font-size: 20px; font-weight: 650; margin-bottom: 12px }
+.options { display: grid; grid-template-columns: repeat(6,1fr); gap: clamp(8px, 1vw, 14px) }
+.options label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.options input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.options span { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: var(--rim); transition: transform .15s }
+.character span { border-radius: 24%; background: #fff; border-color: #c8c4be; padding: 4px }
+.character img { width: 100%; height: auto }
+.character input:checked + span { border: var(--line); box-shadow: -2px 3px var(--ink); background: var(--gold); transform: translateY(-2px) }
+.palette span { border-radius: 50%; width: 79%; max-width: 50px }
+.palette .glyph { visibility: hidden; width: 56%; height: auto }
+.palette input:checked + span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink) }
+.palette input:checked + span .glyph { visibility: visible }
+.actions { display: grid; grid-template-columns: 1.95fr 1fr; gap: 14px; margin-top: 10px }
+.actions > * { border-radius: 16px; min-height: 60px; border: var(--line); font-size: 18px }
+.primary { background: var(--ink); color: white; gap: 14px }
+#save { background: white }
+#save[aria-pressed=true] { background: var(--gold) }
+#save[aria-pressed=true] .glyph { fill: currentColor }
+
+.shelf { padding-top: 30px; border-top: 1.5px solid #211e2833; margin-block: 35px }
+.shelf h2 { display: flex; align-items: center; gap: 10px }
+#count { font-size: 15px; border-radius: 16px; background: var(--gold); padding: 4px 9px }
+.cards { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.item {
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  background: white;
+  background: color-mix(in srgb, var(--color) 20%, white);
+  border: var(--rim);
+  transition: transform .15s, box-shadow .15s;
+}
+.item a { width: 100%; justify-content: start; min-height: 84px; padding: 12px 15px; gap: 12px; font-size: 17px }
+.item img { border: var(--rim); background: var(--color) }
+.item .glyph { width: 19px; margin-inline-start: auto }
+.item button { min-width: 44px; height: 44px; margin-inline-end: 2px }
+.item button .glyph { margin: 0 }
+#collection .item a { padding-inline-end: 0 }
+#collection .item a .glyph { display: none }
+#storage { font-size: 14px; color: var(--muted); margin-top: 14px }
+
+/* Installation guide */
+dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 26px;
+  max-width: min(455px, 92vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  color: var(--ink);
+}
+dialog::backdrop { background: #211e2866; backdrop-filter: blur(5px) }
+body:has(dialog[open]) { overflow: hidden }
+.sheet {
+  border: var(--line);
+  border-radius: 26px;
+  background: #fffcf5;
+  padding: 28px;
+  box-shadow: -3px 4px var(--ink);
+}
+dialog .sheet { box-shadow: none }
+.sheet > p { margin-top: 14px; color: var(--muted) }
+#close { position: absolute; top: 15px; left: 14px; width: 44px; border-radius: 50% }
+.steps { display: grid; gap: 16px; margin-block: 23px; list-style: none }
+.steps li { display: flex; gap: 12px; align-items: start }
+.steps .glyph { width: 22px; height: 22px }
+.fallback { border-top: 1px solid #d6d3ce; padding-top: 16px; text-align: center; color: var(--muted); font-size: 14px }
+.copy { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: 16px; margin-top: 5px; margin-bottom: -8px }
+.copy .glyph { width: 18px }
+#manual { width: 100%; padding: 10px; border: var(--rim); border-radius: 8px; font-size: 16px }
+
+/* Each launcher also works as an independent static document. */
+.mini { display: flex; flex-direction: column }
+.mini-head { justify-content: space-between; margin-inline: auto; max-width: 900px; width: 100% }
+.mini-head a { gap: 3px }
+.mini-head a .glyph { margin-inline-end: 6px }
+.mode { font-size: 14px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; font-weight: 600 }
+.mode .glyph { width: 17px; height: 17px }
+.mini-content { margin-block: auto; display: flex; flex-direction: column; align-items: center; gap: 30px }
+.mini .sheet { max-width: 430px }
+.greeting { text-align: center }
+.greeting h1 { font-size: clamp(36px, 5vw, 56px) }
+.greeting p { font-size: clamp(20px, 2vw, 26px); margin-top: 8px; font-weight: 500 }
+.art { position: relative; width: min(85vw, 360px); margin: 28px auto }
+.art .tile { position: relative; margin: auto; background: var(--paper); outline: 5px solid #fffbed; outline-offset: -7px }
+.mini .sheet h2 { font-size: 23px }
+.standalone .mini-head a { display: none }
+.standalone .mini-head { justify-content: center }
+.standalone .art { width: min(88vw, 460px); margin-bottom: 40px }
+.standalone .greeting { padding-bottom: 10svh }
+
+@media (hover: hover) {
+  #shuffle:hover,#help:hover,#save:hover { background: var(--gold); box-shadow: -2px 3px var(--ink) }
+  .options label:hover span { transform: translateY(-3px) }
+  .primary:hover { background: #3e384a; transform: translateY(-2px) }
+  .item:hover { transform: translateY(-2px); box-shadow: -2px 3px var(--ink) }
+}
+
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .actions > * { font-size: 16px; min-height: 56px }
+  .options { gap: 8px }
+  .actions { gap: 10px; margin-top: 4px }
+  .controls { gap: 21px }
+  .character span { padding: 2px }
+}
+@media (max-width: 820px) {
+  .hub > :is(header,main,section) { max-width: 540px }
+  .mast,.mini-head { min-height: 74px }
+  .brand { font-size: 22px; gap: 8px }
+  .brand img { width: 36px; height: 36px }
+  #help { min-height: 40px; font-size: 14px; padding: 0 12px; gap: 5px }
+  #help .glyph { width: 18px }
+  .mast .mode { font-size: 12px; padding: 4px 8px }
+  .studio { display: flex; flex-direction: column; gap: 22px; margin-block: 24px 32px; align-items: stretch }
+  .intro h1 { font-size: 37px }
+  .intro p { margin-top: 8px; font-size: 16px }
+  .stage { border-radius: 24px; box-shadow: -3px 4px var(--ink); height: clamp(200px, 28svh, 270px) }
+  .sample { padding-top: 0; gap: 13px }
+  .stage .tile { width: clamp(116px, 16.4svh, 158px); max-width: 43%; border-width: 2px; box-shadow: -2px 4px var(--ink) }
+  #caption { font-size: 18px }
+  #shuffle { left: 12px; top: 12px; min-height: 42px; width: 42px; padding: 0; gap: 0 }
+  #shuffle span { display: none }
+  .stage .doodles { width: min(100%, 430px); top: 49% }
+  .stage .doodles path:first-child { transform: translateY(14px) }
+  .options { gap: clamp(6px, 2vw, 12px) }
+  .palette span { width: 80%; max-width: 48px }
+  legend { font-size: 18px; margin-bottom: 9px }
+  .controls { gap: 17px }
+  .actions > * { font-size: 17px; min-height: 54px; border-radius: 14px }
+  .shelf { margin-block: 26px; padding-top: 24px }
+  .shelf h2 { font-size: 23px }
+  .cards { gap: 12px; margin-top: 16px }
+  .item { border-radius: 15px }
+  .item a { min-height: 68px; font-size: 15px; padding: 11px 9px; gap: 6px }
+  .item img { width: 42px; height: 42px }
+  .item .glyph { width: 16px }
+  .mini-head { max-width: 540px; gap: 6px }
+  .mini-head a { font-size: 14px }
+  .mini-head .mode { font-size: 13px; padding: 5px 10px }
+  .sheet { padding: 22px }
+  .sheet h2 { font-size: 23px }
+  #close { top: 12px; left: 9px }
+  .steps { margin-block: 18px; gap: 13px }
+  .mini-content { gap: 24px }
+  .art { width: min(78vw, 35svh); margin: 14px auto 22px }
+  .art .tile { box-shadow: -2px 4px var(--ink) }
+  .greeting p { margin-top: 5px }
+}
+@media (max-width: 520px) {
+  .mast .mode { position: absolute; top: calc(108px + env(safe-area-inset-top)); left: var(--gutter); background: none; border: 0; padding: 0 }
+  #collection .cards { grid-template-columns: 1fr }
+  #ideas .glyph { display: none }
+  .mini .sheet h2 { font-size: 21px }
+}
+@media (max-width: 380px) {
+  :root { --gutter: 15px }
+  .mast { min-height: 66px; gap: 6px }
+  .mast .mode { top: calc(91px + env(safe-area-inset-top)); font-size: 11px; gap: 3px }
+  .brand { font-size: 20px }
+  .brand img { width: 32px; height: 32px }
+  #help { font-size: 13px; padding: 0 9px }
+  .studio { margin-top: 18px; gap: 17px }
+  .intro h1 { font-size: 33px }
+  .intro p { font-size: 14px }
+  .controls { gap: 12px }
+  legend { margin-bottom: 6px }
+  .actions > * { min-height: 50px; font-size: 15px; gap: 6px }
+  .cards { gap: 8px }
+  .item a { font-size: 14px; padding-inline: 8px; gap: 6px }
+  .item img { width: 35px; height: 35px }
+  .sheet { padding: 18px }
+  .mini .sheet h2 { font-size: 19px }
+  .mini-head a,.mini-head .mode { font-size: 12px }
+  .steps { font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}

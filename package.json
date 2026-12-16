@@ -1,0 +1,14 @@
+{
+  "name": "multipwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/rubik": "5.3.1",
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
