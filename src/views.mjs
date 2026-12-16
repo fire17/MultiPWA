@@ -25,7 +25,7 @@ function instructions() {
     <li>${glyph('check')}<span>מפעילים <b>פתיחה ביישום רשת</b> (אם האפשרות מופיעה) ומקישים על <b>הוסף</b>.</span></li>
   </ol>
   <div class="fallback">
-    <p>האפשרות חסרה? אפשר להעתיק את הקישור ולפתוח אותו ב‑Safari.</p>
+    <p>האפשרות חסרה? בודקים ב״עריכת פעולות״ בתחתית הרשימה או מעתיקים את הקישור ל‑Safari.</p>
     <button class="copy">${glyph('copy')}<span aria-live="polite">העתקת קישור</span></button>
     <input id="manual" aria-label="קישור להעתקה" readonly dir="ltr" hidden>
   </div>`
@@ -102,15 +102,15 @@ export function hub() {
       <button id="close" aria-label="סגירה" autofocus>${glyph('close')}</button>
       <h2 id="guide-title">התקנה באייפון</h2>
       <p class="browser">להוספת <bdi>MultiPWA</bdi> למסך הבית, מבצעים את השלבים כאן. להתקנת אייקון בנפרד, בוחרים קודם ״פתיחת האפליקציה״ וחוזרים עליהם בעמוד שלה.</p>
-      <p class="installed">בוחרים דמות וצבע ומקישים על ״פתיחת האפליקציה״. בחלון שייפתח מבצעים את השלבים הבאים לכל אייקון בנפרד.</p>
+      <p class="installed">בוחרים דמות וצבע ומקישים על ״פתיחת האפליקציה״. בחלון שייפתח מבצעים את השלבים הבאים. כדי לחזור לאוסף, סוגרים את החלון.</p>
       ${instructions()}
     </div>
   </dialog>`
 }
 
-export function mini({ name, message }) {
+export function mini({ slug, name, message }) {
   return `<header class="mini-head">
-    <a href="../hub/">${glyph('back')}חזרה ל־<bdi>MultiPWA</bdi></a>
+    <a href="../hub/#${slug}">${glyph('back')}חזרה ל־<bdi>MultiPWA</bdi></a>
     <span class="mode browser">תצוגה בדפדפן</span>
     <span class="mode installed">${glyph('check')}אפליקציה עצמאית</span>
   </header>

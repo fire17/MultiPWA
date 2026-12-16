@@ -6,7 +6,7 @@ const save = find('#save')
 const tile = find('.tile')
 const collection = find('#collection')
 const storageKey = 'multipwa:v1:' + new URL('./', location.href).pathname
-let current = apps[0]
+let current = bySlug.get(location.hash.slice(1)) || apps[0]
 let saved = new Set()
 let temporary = false
 
@@ -14,7 +14,7 @@ function readCollection() {
   if (temporary) return
   try {
     const slugs = JSON.parse(localStorage.getItem(storageKey))
-    if (Array.isArray(slugs)) saved = new Set(slugs.filter(slug => bySlug.has(slug)))
+    saved = new Set(Array.isArray(slugs) ? slugs.filter(slug => bySlug.has(slug)) : [])
   } catch {
     temporary = true
   }
